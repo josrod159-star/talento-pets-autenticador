@@ -8,99 +8,629 @@
 <title>Talento Pets | Autenticador oficial</title>
 
 <style>
-:root{--red:#c8102e;--red2:#ed2341;--ink:#171719;--muted:#77777d;--paper:#fffdf8;--line:#e8e4df;--soft:#f5f2ee;--gold:#d6a84f}
+:root{
+--red:#c8102e;
+--red2:#ed2341;
+--ink:#171719;
+--muted:#77777d;
+--paper:#fffdf8;
+--line:#e8e4df;
+--soft:#f5f2ee;
+--gold:#d6a84f;
+}
+
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:radial-gradient(circle at 12% 8%,#ffe8e9 0,transparent 26%),radial-gradient(circle at 90% 80%,#eee9e2 0,transparent 28%),#f7f5f2;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+
+body{
+margin:0;
+background:
+radial-gradient(circle at 12% 8%,#ffe8e9 0,transparent 26%),
+radial-gradient(circle at 90% 80%,#eee9e2 0,transparent 28%),
+#f7f5f2;
+color:var(--ink);
+font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+min-height:100vh;
+}
+
 button,input{font:inherit}
 
-.topbar{height:68px;padding:0 clamp(18px,5vw,64px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e9e4df;background:#ffffffc9;backdrop-filter:blur(14px);position:relative;z-index:2}
-.brand{display:flex;align-items:center;gap:10px;font-weight:950;letter-spacing:-1px;font-size:21px}
-.brand-mark{width:35px;height:35px;background:var(--red);color:white;border-radius:12px;display:grid;place-items:center;font-size:19px;box-shadow:0 5px 14px #c8102e35}
+.topbar{
+height:68px;
+padding:0 clamp(18px,5vw,64px);
+display:flex;
+align-items:center;
+justify-content:space-between;
+border-bottom:1px solid #e9e4df;
+background:#ffffffc9;
+backdrop-filter:blur(14px);
+position:relative;
+z-index:2;
+}
+
+.brand{
+display:flex;
+align-items:center;
+gap:10px;
+font-weight:950;
+letter-spacing:-1px;
+font-size:21px;
+}
+
+.brand-mark{
+width:35px;
+height:35px;
+background:var(--red);
+color:white;
+border-radius:12px;
+display:grid;
+place-items:center;
+font-size:19px;
+box-shadow:0 5px 14px #c8102e35;
+}
+
 .brand span:last-child{color:var(--red)}
-.top-tag{font-size:10px;letter-spacing:2px;font-weight:800;color:#777;text-transform:uppercase}
 
-main{width:min(1120px,92vw);margin:0 auto;padding:54px 0 70px}
-.hero{text-align:center;margin-bottom:28px}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid #f0d4d8;border-radius:999px;padding:8px 13px;color:var(--red);font-size:10px;font-weight:900;letter-spacing:1.8px;text-transform:uppercase}
-.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px #c8102e18}
-.hero h1{font-size:clamp(38px,7vw,70px);line-height:.95;letter-spacing:-4px;margin:20px 0 12px;font-weight:1000}
+.top-tag{
+font-size:10px;
+letter-spacing:2px;
+font-weight:800;
+color:#777;
+text-transform:uppercase;
+}
+
+main{
+width:min(1120px,92vw);
+margin:0 auto;
+padding:54px 0 70px;
+}
+
+.hero{
+text-align:center;
+margin-bottom:28px;
+}
+
+.eyebrow{
+display:inline-flex;
+align-items:center;
+gap:8px;
+background:#fff;
+border:1px solid #f0d4d8;
+border-radius:999px;
+padding:8px 13px;
+color:var(--red);
+font-size:10px;
+font-weight:900;
+letter-spacing:1.8px;
+text-transform:uppercase;
+}
+
+.eyebrow i{
+width:7px;
+height:7px;
+border-radius:50%;
+background:var(--red);
+box-shadow:0 0 0 4px #c8102e18;
+}
+
+.hero h1{
+font-size:clamp(38px,7vw,70px);
+line-height:.95;
+letter-spacing:-4px;
+margin:20px 0 12px;
+font-weight:1000;
+}
+
 .hero h1 span{color:var(--red)}
-.hero p{margin:0;color:#777;line-height:1.6;font-size:14px}
 
-.auth-card{width:min(570px,100%);margin:34px auto 0;background:var(--paper);border:1px solid #eee8e2;border-radius:26px;padding:clamp(22px,5vw,38px);box-shadow:0 24px 70px #34251b12;position:relative;overflow:hidden}
-.auth-card:before{content:"";height:6px;position:absolute;top:0;left:0;right:0;background:linear-gradient(90deg,var(--red),#f05a68,var(--red))}
-.card-icon{width:54px;height:54px;border-radius:18px;background:#fff0f1;color:var(--red);display:grid;place-items:center;font-size:27px;margin:0 auto 17px}
-.auth-card h2{text-align:center;font-size:23px;margin:0 0 8px;letter-spacing:-.7px}
-.sub{text-align:center;color:#858187;font-size:12px;margin:0 0 26px}
-.field-label{display:block;font-size:10px;font-weight:900;letter-spacing:1.4px;text-transform:uppercase;margin:0 0 9px;color:#56535a}
-.code-row{display:flex;gap:9px}
-.code-row input{min-width:0;flex:1;border:1.5px solid #e5dfd9;background:white;border-radius:13px;padding:16px 15px;font-weight:850;letter-spacing:1px;text-transform:uppercase;outline:none;transition:.2s}
-.code-row input:focus{border-color:var(--red);box-shadow:0 0 0 4px #c8102e12}
-.verify-btn{border:0;border-radius:13px;padding:0 19px;background:var(--red);color:white;font-size:12px;font-weight:900;cursor:pointer;box-shadow:0 8px 18px #c8102e30;transition:.2s}
-.verify-btn:hover{background:#a90d27;transform:translateY(-1px)}
-.hint{text-align:center;color:#999;font-size:10px;margin:13px 0 0}
-.hint b{color:#666}
-.status{display:none;margin-top:22px;padding:17px;border-radius:14px;background:#fff4f4;border:1px solid #f4d5d9}
+.hero p{
+margin:0;
+color:#777;
+line-height:1.6;
+font-size:14px;
+}
+
+.auth-card{
+width:min(570px,100%);
+margin:34px auto 0;
+background:var(--paper);
+border:1px solid #eee8e2;
+border-radius:26px;
+padding:clamp(22px,5vw,38px);
+box-shadow:0 24px 70px #34251b12;
+position:relative;
+overflow:hidden;
+}
+
+.auth-card:before{
+content:"";
+height:6px;
+position:absolute;
+top:0;
+left:0;
+right:0;
+background:linear-gradient(90deg,var(--red),#f05a68,var(--red));
+}
+
+.card-icon{
+width:54px;
+height:54px;
+border-radius:18px;
+background:#fff0f1;
+color:var(--red);
+display:grid;
+place-items:center;
+font-size:27px;
+margin:0 auto 17px;
+}
+
+.auth-card h2{
+text-align:center;
+font-size:23px;
+margin:0 0 8px;
+letter-spacing:-.7px;
+}
+
+.sub{
+text-align:center;
+color:#858187;
+font-size:12px;
+margin:0 0 26px;
+}
+
+.field-label{
+display:block;
+font-size:10px;
+font-weight:900;
+letter-spacing:1.4px;
+text-transform:uppercase;
+margin:0 0 9px;
+color:#56535a;
+}
+
+.code-row{
+display:flex;
+gap:9px;
+}
+
+.code-row input{
+min-width:0;
+flex:1;
+border:1.5px solid #e5dfd9;
+background:white;
+border-radius:13px;
+padding:16px 15px;
+font-weight:850;
+letter-spacing:1px;
+text-transform:uppercase;
+outline:none;
+transition:.2s;
+}
+
+.code-row input:focus{
+border-color:var(--red);
+box-shadow:0 0 0 4px #c8102e12;
+}
+
+.verify-btn{
+border:0;
+border-radius:13px;
+padding:0 19px;
+background:var(--red);
+color:white;
+font-size:12px;
+font-weight:900;
+cursor:pointer;
+box-shadow:0 8px 18px #c8102e30;
+transition:.2s;
+}
+
+.verify-btn:hover{
+background:#a90d27;
+transform:translateY(-1px);
+}
+
+.verify-btn:disabled{
+opacity:.7;
+cursor:wait;
+transform:none;
+}
+
+.hint{
+text-align:center;
+color:#999;
+font-size:10px;
+margin:13px 0 0;
+}
+
+.status{
+display:none;
+margin-top:22px;
+padding:17px;
+border-radius:14px;
+background:#fff4f4;
+border:1px solid #f4d5d9;
+}
+
 .status.show{display:block}
-.status-head{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:850;margin-bottom:12px}
-.status-head span:last-child{color:var(--red);font-size:10px;letter-spacing:1px;text-transform:uppercase}
-.progress{height:7px;background:#f0dfe1;border-radius:99px;overflow:hidden}
-.progress-bar{height:100%;width:0;background:linear-gradient(90deg,var(--red),#ff687a);border-radius:99px;transition:width .18s linear}
-.status-note{font-size:10px;color:#8a777a;margin:10px 0 0}
-.error{display:none;color:#b10e2a;font-size:12px;font-weight:750;margin:13px 0 0;text-align:center}
+
+.status-head{
+display:flex;
+align-items:center;
+justify-content:space-between;
+font-size:12px;
+font-weight:850;
+margin-bottom:12px;
+}
+
+.status-head span:last-child{
+color:var(--red);
+font-size:10px;
+letter-spacing:1px;
+text-transform:uppercase;
+}
+
+.progress{
+height:7px;
+background:#f0dfe1;
+border-radius:99px;
+overflow:hidden;
+}
+
+.progress-bar{
+height:100%;
+width:0;
+background:linear-gradient(90deg,var(--red),#ff687a);
+border-radius:99px;
+transition:width .18s linear;
+}
+
+.status-note{
+font-size:10px;
+color:#8a777a;
+margin:10px 0 0;
+}
+
+.error{
+display:none;
+color:#b10e2a;
+font-size:12px;
+font-weight:750;
+margin:13px 0 0;
+text-align:center;
+}
+
 .error.show{display:block}
 
-.result{display:none;margin:34px auto 0;animation:rise .55s ease both}
+.result{
+display:none;
+margin:34px auto 0;
+animation:rise .55s ease both;
+}
+
 .result.show{display:block}
-@keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
-.result-head{text-align:center;margin-bottom:18px}
-.auth-stamp{display:inline-flex;align-items:center;gap:7px;border:1px solid #b9dfc8;background:#effaf3;color:#18723c;padding:8px 13px;border-radius:999px;font-size:10px;font-weight:950;letter-spacing:1.3px;text-transform:uppercase}
-.auth-stamp:before{content:"✓";width:17px;height:17px;background:#239653;color:white;border-radius:50%;display:grid;place-items:center;font-size:11px}
-.result-head h2{font-size:clamp(27px,5vw,42px);letter-spacing:-1.7px;margin:13px 0 4px}
-.result-head p{font-size:12px;color:#858187;margin:0}
 
-.product-card{display:grid;grid-template-columns:1fr 1fr;gap:0;background:var(--paper);border:1px solid #eae4de;border-radius:25px;overflow:hidden;box-shadow:0 22px 60px #34251b12}
-.visual{padding:24px;background:linear-gradient(145deg,#fff4f3,#f6f2ec);display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0}
-.photo-frame{width:min(100%,390px);aspect-ratio:1/1;background:#fff;border:1px solid #e8e2dc;border-radius:20px;overflow:hidden;display:grid;place-items:center;position:relative;box-shadow:0 12px 30px #38251a12}
-.photo-frame img{width:100%;height:100%;object-fit:cover;display:none}
+@keyframes rise{
+from{opacity:0;transform:translateY(20px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+.result-head{
+text-align:center;
+margin-bottom:18px;
+}
+
+.auth-stamp{
+display:inline-flex;
+align-items:center;
+gap:7px;
+border:1px solid #b9dfc8;
+background:#effaf3;
+color:#18723c;
+padding:8px 13px;
+border-radius:999px;
+font-size:10px;
+font-weight:950;
+letter-spacing:1.3px;
+text-transform:uppercase;
+}
+
+.auth-stamp:before{
+content:"✓";
+width:17px;
+height:17px;
+background:#239653;
+color:white;
+border-radius:50%;
+display:grid;
+place-items:center;
+font-size:11px;
+}
+
+.result-head h2{
+font-size:clamp(27px,5vw,42px);
+letter-spacing:-1.7px;
+margin:13px 0 4px;
+}
+
+.result-head p{
+font-size:12px;
+color:#858187;
+margin:0;
+}
+
+.product-card{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:0;
+background:var(--paper);
+border:1px solid #eae4de;
+border-radius:25px;
+overflow:hidden;
+box-shadow:0 22px 60px #34251b12;
+}
+
+.visual{
+padding:24px;
+background:linear-gradient(145deg,#fff4f3,#f6f2ec);
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+min-width:0;
+}
+
+.photo-frame{
+width:min(100%,390px);
+aspect-ratio:1/1;
+background:#fff;
+border:1px solid #e8e2dc;
+border-radius:20px;
+overflow:hidden;
+display:grid;
+place-items:center;
+position:relative;
+box-shadow:0 12px 30px #38251a12;
+}
+
+.photo-frame img{
+width:100%;
+height:100%;
+object-fit:cover;
+display:none;
+}
+
 .photo-frame img.loaded{display:block}
-.photo-placeholder{text-align:center;padding:25px;color:#a29b96}
-.photo-placeholder .paw{font-size:44px;display:block;margin-bottom:10px}
-.photo-placeholder strong{display:block;color:#615b58;font-size:12px}
-.photo-placeholder small{display:block;margin-top:6px;font-size:10px;line-height:1.5}
+
+.photo-placeholder{
+text-align:center;
+padding:25px;
+color:#a29b96;
+}
+
+.photo-placeholder .paw{
+font-size:44px;
+display:block;
+margin-bottom:10px;
+}
+
+.photo-placeholder strong{
+display:block;
+color:#615b58;
+font-size:12px;
+}
+
+.photo-placeholder small{
+display:block;
+margin-top:6px;
+font-size:10px;
+line-height:1.5;
+}
+
 .photo-frame.has-image .photo-placeholder{display:none}
-.photo-caption{font-size:9px;letter-spacing:1.5px;color:#8b817c;font-weight:850;text-transform:uppercase;margin-top:13px}
 
-.details{padding:clamp(23px,4vw,38px);display:flex;flex-direction:column;justify-content:center}
-.series{font-size:9px;letter-spacing:2px;color:var(--red);font-weight:950;text-transform:uppercase}
-.details h3{font-size:clamp(32px,4vw,46px);letter-spacing:-2px;margin:8px 0 3px;line-height:1}
-.phrase{font-size:14px;font-weight:850;color:#5b5554;margin:0 0 18px}
-.meaning{font-size:12px;line-height:1.8;color:#77706e;margin:0 0 20px}
-.chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:20px}
-.chip{padding:7px 10px;border-radius:99px;background:#f3f0ec;color:#5e5955;font-size:9px;font-weight:900;letter-spacing:.4px}
-.chip.rare{background:#fff0d6;color:#936014}
-.chip.legend{background:#e9f1ff;color:#285ca4}
-.facts{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:13px 0;display:grid;grid-template-columns:1fr 1fr;gap:13px 10px}
-.fact small{display:block;font-size:8px;letter-spacing:1.1px;text-transform:uppercase;color:#999;font-weight:900;margin-bottom:5px}
-.fact strong{font-size:11px;color:#302d2b}
-.value{margin-top:17px;background:#fff5f5;border:1px solid #f5d9dd;border-radius:13px;padding:13px}
-.value small{display:block;color:#9c555f;font-size:8px;letter-spacing:1.4px;font-weight:950;text-transform:uppercase}
-.value strong{display:block;color:var(--red);font-size:15px;margin-top:4px}
-.serial{font-size:9px;color:#999;margin-top:14px;word-break:break-all}
-.again{display:block;margin:18px auto 0;background:transparent;border:1px solid #ded7d0;color:#5c5651;padding:11px 17px;border-radius:999px;font-size:10px;font-weight:900;cursor:pointer}
-.again:hover{border-color:var(--red);color:var(--red)}
+.photo-caption{
+font-size:9px;
+letter-spacing:1.5px;
+color:#8b817c;
+font-weight:850;
+text-transform:uppercase;
+margin-top:13px;
+}
 
-.info-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:30px 0 0}
-.info-tile{background:#ffffffb8;border:1px solid #ece6df;border-radius:16px;padding:17px;text-align:center}
-.info-tile b{display:block;font-size:11px;margin:5px 0}
-.info-tile span{font-size:9px;color:#888}
-.info-tile i{font-style:normal;font-size:20px}
-.footer{border-top:1px solid #e7e1db;background:#fffdf9;padding:26px 5vw;text-align:center}
-.footer-brand{font-size:12px;font-weight:950;letter-spacing:1px}
+.details{
+padding:clamp(23px,4vw,38px);
+display:flex;
+flex-direction:column;
+justify-content:center;
+}
+
+.series{
+font-size:9px;
+letter-spacing:2px;
+color:var(--red);
+font-weight:950;
+text-transform:uppercase;
+}
+
+.details h3{
+font-size:clamp(32px,4vw,46px);
+letter-spacing:-2px;
+margin:8px 0 3px;
+line-height:1;
+}
+
+.phrase{
+font-size:14px;
+font-weight:850;
+color:#5b5554;
+margin:0 0 18px;
+}
+
+.meaning{
+font-size:12px;
+line-height:1.8;
+color:#77706e;
+margin:0 0 20px;
+}
+
+.chips{
+display:flex;
+flex-wrap:wrap;
+gap:7px;
+margin-bottom:20px;
+}
+
+.chip{
+padding:7px 10px;
+border-radius:99px;
+background:#f3f0ec;
+color:#5e5955;
+font-size:9px;
+font-weight:900;
+letter-spacing:.4px;
+}
+
+.chip.rare{
+background:#fff0d6;
+color:#936014;
+}
+
+.chip.legend{
+background:#e9f1ff;
+color:#285ca4;
+}
+
+.facts{
+border-top:1px solid var(--line);
+border-bottom:1px solid var(--line);
+padding:13px 0;
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:13px 10px;
+}
+
+.fact small{
+display:block;
+font-size:8px;
+letter-spacing:1.1px;
+text-transform:uppercase;
+color:#999;
+font-weight:900;
+margin-bottom:5px;
+}
+
+.fact strong{
+font-size:11px;
+color:#302d2b;
+}
+
+.value{
+margin-top:17px;
+background:#fff5f5;
+border:1px solid #f5d9dd;
+border-radius:13px;
+padding:13px;
+}
+
+.value small{
+display:block;
+color:#9c555f;
+font-size:8px;
+letter-spacing:1.4px;
+font-weight:950;
+text-transform:uppercase;
+}
+
+.value strong{
+display:block;
+color:var(--red);
+font-size:15px;
+margin-top:4px;
+}
+
+.serial{
+font-size:9px;
+color:#999;
+margin-top:14px;
+word-break:break-all;
+}
+
+.again{
+display:block;
+margin:18px auto 0;
+background:transparent;
+border:1px solid #ded7d0;
+color:#5c5651;
+padding:11px 17px;
+border-radius:999px;
+font-size:10px;
+font-weight:900;
+cursor:pointer;
+}
+
+.again:hover{
+border-color:var(--red);
+color:var(--red);
+}
+
+.info-strip{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:12px;
+margin:30px 0 0;
+}
+
+.info-tile{
+background:#ffffffb8;
+border:1px solid #ece6df;
+border-radius:16px;
+padding:17px;
+text-align:center;
+}
+
+.info-tile b{
+display:block;
+font-size:11px;
+margin:5px 0;
+}
+
+.info-tile span{
+font-size:9px;
+color:#888;
+}
+
+.info-tile i{
+font-style:normal;
+font-size:20px;
+}
+
+.footer{
+border-top:1px solid #e7e1db;
+background:#fffdf9;
+padding:26px 5vw;
+text-align:center;
+}
+
+.footer-brand{
+font-size:12px;
+font-weight:950;
+letter-spacing:1px;
+}
+
 .footer-brand span{color:var(--red)}
-.footer p{font-size:9px;line-height:1.7;color:#96908a;margin:8px 0 0}
-.footer .maker{color:#625b55;font-weight:850}
+
+.footer p{
+font-size:9px;
+line-height:1.7;
+color:#96908a;
+margin:8px 0 0;
+}
+
+.footer .maker{
+color:#625b55;
+font-weight:850;
+}
 
 @media(max-width:720px){
 main{padding-top:38px}
@@ -130,6 +660,7 @@ main{padding-top:38px}
 <main>
 
 <section class="hero">
+
 <div class="eyebrow"><i></i> Certificado de autenticidad</div>
 
 <h1>¿Es <span>auténtico?</span></h1>
@@ -142,30 +673,53 @@ Talento Pets · Edición especial para Talento Humano.
 <section class="auth-card" id="authCard">
 
 <div class="card-icon">🔎</div>
-<h2>Verifica tu coleccionable</h2>
-<p class="sub">Ingresa el código impreso en el empaque de tu Talent Pet.</p>
 
-<label class="field-label" for="codeInput">Código de autenticación</label>
+<h2>Verifica tu coleccionable</h2>
+
+<p class="sub">
+Ingresa el código impreso en el empaque de tu Talent Pet.
+</p>
+
+<label class="field-label" for="codeInput">
+Código de autenticación
+</label>
 
 <div class="code-row">
-<input id="codeInput" type="text" placeholder="EJ. AAAA-00/0000" autocomplete="off" maxlength="24" aria-label="Código de autenticación">
-<button class="verify-btn" id="verifyBtn">VERIFICAR <span>→</span></button>
+<input
+id="codeInput"
+type="text"
+placeholder="EJ. AAAA-00/0000"
+autocomplete="off"
+maxlength="24"
+aria-label="Código de autenticación"
+>
+<button class="verify-btn" id="verifyBtn">
+VERIFICAR <span>→</span>
+</button>
 </div>
 
 <p class="hint"><b></b></p>
 
 <div class="status" id="status">
+
 <div class="status-head">
 <span id="statusText">Validando autenticidad…</span>
 <span id="percent">0%</span>
 </div>
+
 <div class="progress">
 <div class="progress-bar" id="progressBar"></div>
 </div>
-<p class="status-note" id="statusNote">Conectando con el registro de colección…</p>
+
+<p class="status-note" id="statusNote">
+Conectando con el registro de colección…
+</p>
+
 </div>
 
-<p class="error" id="error">Código no reconocido. Revisa que esté escrito correctamente e inténtalo de nuevo.</p>
+<p class="error" id="error">
+Código no reconocido. Revisa que esté escrito correctamente e inténtalo de nuevo.
+</p>
 
 </section>
 </section>
@@ -175,12 +729,15 @@ Talento Pets · Edición especial para Talento Humano.
 <div class="result-head">
 <div class="auth-stamp">Autenticidad verificada</div>
 <h2>¡Tu pieza es oficial!</h2>
-<p>Este coleccionable pertenece al registro de la colección Talento Pets.</p>
+<p>
+Este coleccionable pertenece al registro de la colección Talento Pets.
+</p>
 </div>
 
 <article class="product-card">
 
 <div class="visual">
+
 <div class="photo-frame" id="photoFrame">
 
 <img id="petImage" alt="Fotografía del coleccionable">
@@ -188,18 +745,28 @@ Talento Pets · Edición especial para Talento Humano.
 <div class="photo-placeholder">
 <span class="paw">🐾</span>
 <strong>Tu fotografía irá aquí</strong>
-<small>Las imágenes se cargan directamente desde el repositorio de GitHub.<br>Formato JPG · Proporción 1:1</small>
+<small>
+Las fotografías se cargan directamente desde GitHub.<br>
+Formato JPG · Proporción 1:1
+</small>
 </div>
 
 </div>
-<div class="photo-caption">Talento Pets · Colección oficial</div>
+
+<div class="photo-caption">
+Talento Pets · Colección oficial
+</div>
+
 </div>
 
 <div class="details">
 
 <div class="series">Talent Mart · Edición especial</div>
+
 <h3 id="petName">TALE</h3>
+
 <p class="phrase" id="petPhrase"></p>
+
 <p class="meaning" id="petMeaning"></p>
 
 <div class="chips">
@@ -252,7 +819,9 @@ Talento Pets · Edición especial para Talento Humano.
 </div>
 </article>
 
-<button class="again" id="againBtn">← Verificar otro código</button>
+<button class="again" id="againBtn">
+← Verificar otro código
+</button>
 
 </section>
 
@@ -277,11 +846,14 @@ Talento Pets · Edición especial para Talento Humano.
 </div>
 
 </section>
+
 </main>
 
 <footer class="footer">
 
-<div class="footer-brand">TALENTO <span>PETS</span> · COLECCIÓN OFICIAL</div>
+<div class="footer-brand">
+TALENTO <span>PETS</span> · COLECCIÓN OFICIAL
+</div>
 
 <p>
 Una colección creada para celebrar el talento, la autenticidad y lo extraordinario de cada persona.<br>
@@ -293,8 +865,16 @@ Una colección creada para celebrar el talento, la autenticidad y lo extraordina
 
 <script>
 
-// REGISTRO DE PERSONAJES Y SUS FOTOGRAFÍAS
-// Todas las imágenes se encuentran en la raíz del repositorio.
+// ==========================================
+// CONFIGURACIÓN DE GITHUB PAGES
+// ==========================================
+
+const IMAGE_BASE_URL =
+'https://josrod159-star.github.io/talento-pets-autenticador/';
+
+// ==========================================
+// REGISTRO OFICIAL DE TALENTO PETS
+// ==========================================
 
 const pets = {
 
@@ -370,73 +950,88 @@ piece:"7 de 7"
 
 };
 
+// ==========================================
 // ELEMENTOS DEL AUTENTICADOR
+// ==========================================
 
-const input=document.getElementById('codeInput');
-const btn=document.getElementById('verifyBtn');
-const statusBox=document.getElementById('status');
-const bar=document.getElementById('progressBar');
-const percent=document.getElementById('percent');
-const statusText=document.getElementById('statusText');
-const statusNote=document.getElementById('statusNote');
-const error=document.getElementById('error');
-const result=document.getElementById('result');
+const input = document.getElementById('codeInput');
+const btn = document.getElementById('verifyBtn');
+const statusBox = document.getElementById('status');
+const bar = document.getElementById('progressBar');
+const percent = document.getElementById('percent');
+const statusText = document.getElementById('statusText');
+const statusNote = document.getElementById('statusNote');
+const error = document.getElementById('error');
+const result = document.getElementById('result');
 
-let timer=null;
+let timer = null;
 
+// ==========================================
 // VERIFICACIÓN DE CÓDIGOS
+// ==========================================
 
 function verify(){
 
-const code=input.value.trim().toUpperCase();
+const code = input.value.trim().toUpperCase();
 
 clearInterval(timer);
+
 result.classList.remove('show');
 error.classList.remove('show');
 
 if(!code){
-error.textContent="Primero ingresa tu código de autenticación.";
+
+error.textContent =
+"Primero ingresa tu código de autenticación.";
+
 error.classList.add('show');
 input.focus();
+
 return;
 }
 
 statusBox.classList.add('show');
-bar.style.width='0%';
-percent.textContent='0%';
-statusText.textContent='Validando autenticidad…';
-statusNote.textContent='Conectando con el registro de colección…';
 
-btn.disabled=true;
-btn.textContent='VALIDANDO…';
+bar.style.width = '0%';
+percent.textContent = '0%';
 
-let p=0;
+statusText.textContent = 'Validando autenticidad…';
 
-timer=setInterval(()=>{
+statusNote.textContent =
+'Conectando con el registro de colección…';
 
-p=Math.min(100,p+4);
+btn.disabled = true;
+btn.textContent = 'VALIDANDO…';
 
-bar.style.width=p+'%';
-percent.textContent=p+'%';
+let p = 0;
+
+timer = setInterval(()=>{
+
+p = Math.min(100,p+4);
+
+bar.style.width = p+'%';
+percent.textContent = p+'%';
 
 if(p===32){
-statusNote.textContent='Verificando el código de colección…';
+statusNote.textContent =
+'Verificando el código de colección…';
 }
 
 if(p===68){
-statusNote.textContent='Consultando ficha y edición del personaje…';
+statusNote.textContent =
+'Consultando ficha y edición del personaje…';
 }
 
 if(p>=100){
 
 clearInterval(timer);
 
-btn.disabled=false;
-btn.innerHTML='VERIFICAR <span>→</span>';
+btn.disabled = false;
+btn.innerHTML = 'VERIFICAR <span>→</span>';
 
-statusText.textContent='Consulta completada';
+statusText.textContent = 'Consulta completada';
 
-const pet=pets[code];
+const pet = pets[code];
 
 setTimeout(()=>{
 
@@ -444,7 +1039,9 @@ statusBox.classList.remove('show');
 
 if(!pet){
 
-error.textContent='Código no reconocido. Revisa que esté escrito correctamente e inténtalo de nuevo.';
+error.textContent =
+'Código no reconocido. Revisa que esté escrito correctamente e inténtalo de nuevo.';
+
 error.classList.add('show');
 
 return;
@@ -460,57 +1057,108 @@ showPet(pet,code);
 
 }
 
-// MOSTRAR PERSONAJE Y CARGAR FOTOGRAFÍA
+// ==========================================
+// MOSTRAR PERSONAJE Y FOTOGRAFÍA
+// ==========================================
 
 function showPet(pet,code){
 
-document.getElementById('petName').textContent=pet.name;
-document.getElementById('petPhrase').textContent=pet.phrase;
-document.getElementById('petMeaning').textContent=pet.meaning;
-document.getElementById('piece').textContent=pet.piece;
-document.getElementById('rarityText').textContent=pet.rarity;
+document.getElementById('petName').textContent =
+pet.name;
 
-const chip=document.getElementById('rarityChip');
+document.getElementById('petPhrase').textContent =
+pet.phrase;
 
-chip.textContent='✦ '+pet.level;
+document.getElementById('petMeaning').textContent =
+pet.meaning;
 
-chip.className='chip '+(pet.name==='STITCH'?'legend':'rare');
+document.getElementById('piece').textContent =
+pet.piece;
 
-document.getElementById('queryDate').textContent=
+document.getElementById('rarityText').textContent =
+pet.rarity;
+
+// RAREZA
+
+const chip = document.getElementById('rarityChip');
+
+chip.textContent = '✦ ' + pet.level;
+
+chip.className =
+'chip ' + (pet.name==='STITCH'?'legend':'rare');
+
+// FECHA DE CONSULTA
+
+document.getElementById('queryDate').textContent =
 new Intl.DateTimeFormat('es-MX',{
 day:'2-digit',
 month:'short',
 year:'numeric'
 }).format(new Date());
 
-document.getElementById('serial').textContent=
-'CÓDIGO DE REGISTRO: '+code;
+// NÚMERO DE REGISTRO
 
-// CARGA DIRECTA DESDE LA RAÍZ DEL REPOSITORIO
-// NO SE NECESITA LA CARPETA ASSETS.
+document.getElementById('serial').textContent =
+'CÓDIGO DE REGISTRO: ' + code;
 
-const img=document.getElementById('petImage');
-const frame=document.getElementById('photoFrame');
+// ==========================================
+// CARGA DIRECTA DE IMÁGENES DESDE GITHUB
+// ==========================================
+
+const img = document.getElementById('petImage');
+const frame = document.getElementById('photoFrame');
+
+// Ocultar fotografía anterior
 
 img.classList.remove('loaded');
 frame.classList.remove('has-image');
 
-// Limpiar la imagen anterior
+// Limpiar imagen y eventos anteriores
+
+img.onload = null;
+img.onerror = null;
 img.removeAttribute('src');
 
-img.onload=()=>{
+// Cuando la fotografía se cargue correctamente
+
+img.onload = function(){
+
 img.classList.add('loaded');
 frame.classList.add('has-image');
+
+console.log(
+'Fotografía cargada correctamente:',
+pet.file
+);
+
 };
 
-img.onerror=()=>{
+// Si ocurre un error al cargar
+
+img.onerror = function(){
+
 img.classList.remove('loaded');
 frame.classList.remove('has-image');
-console.error('No se pudo cargar la imagen:',pet.file);
+
+console.error(
+'No se pudo cargar la fotografía:',
+pet.file
+);
+
 };
 
-// Buscar fotografía directamente por su nombre
-img.src=encodeURI(pet.file);
+// Construir dirección directa de GitHub Pages
+
+const imageURL =
+IMAGE_BASE_URL +
+encodeURIComponent(pet.file) +
+'?v=3';
+
+// Cargar fotografía
+
+img.src = imageURL;
+
+// Mostrar resultado
 
 result.classList.add('show');
 
@@ -521,33 +1169,45 @@ block:'start'
 
 }
 
-// EVENTOS
+// ==========================================
+// EVENTOS DE VERIFICACIÓN
+// ==========================================
 
 btn.addEventListener('click',verify);
 
 input.addEventListener('keydown',e=>{
+
 if(e.key==='Enter'){
 verify();
 }
+
 });
 
-// VOLVER A VERIFICAR
+// ==========================================
+// VERIFICAR OTRO CÓDIGO
+// ==========================================
 
-document.getElementById('againBtn').addEventListener('click',()=>{
+document.getElementById('againBtn')
+.addEventListener('click',()=>{
 
 clearInterval(timer);
 
 result.classList.remove('show');
-input.value='';
+
+input.value = '';
+
 error.classList.remove('show');
 statusBox.classList.remove('show');
 
-btn.disabled=false;
-btn.innerHTML='VERIFICAR <span>→</span>';
+btn.disabled = false;
+
+btn.innerHTML =
+'VERIFICAR <span>→</span>';
 
 input.focus();
 
-document.getElementById('authCard').scrollIntoView({
+document.getElementById('authCard')
+.scrollIntoView({
 behavior:'smooth',
 block:'center'
 });
